@@ -18,6 +18,7 @@
 
 #include "buffer/avallocator.h"
 #include "buffer/avbuffer.h"
+#include "log.h"
 
 namespace OHOS {
 namespace Media {
@@ -31,6 +32,7 @@ public:
     sptr<SurfaceBuffer> GetSurfaceBuffer() override;
 
 private:
+    uint64_t uniqueId_ = AllocateUniqueId();
     Status Init() override;
     Status Init(MessageParcel &parcel) override;
     Status InitSurfaceBuffer(MessageParcel &parcel) override;

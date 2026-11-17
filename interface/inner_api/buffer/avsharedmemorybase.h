@@ -18,6 +18,7 @@
 
 #include <string>
 #include "buffer/avsharedmemory.h"
+#include "common/log.h"
 #include "nocopyable.h"
 
 namespace OHOS {

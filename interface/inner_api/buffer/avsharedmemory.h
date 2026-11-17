@@ -28,6 +28,7 @@
 
 #include <memory>
 #include <string>
+#include "common/log.h"
 
 namespace OHOS {
 namespace Media {
@@ -91,6 +92,7 @@ public:
 
 public:
     uint64_t uniqueSharedMemoryID_;
+    uint64_t uniqueId_ = AllocateUniqueId();
 };
 } // namespace Media
 } // namespace OHOS

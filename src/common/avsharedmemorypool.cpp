@@ -31,12 +31,12 @@ namespace OHOS {
 namespace Media {
 AVSharedMemoryPool::AVSharedMemoryPool(const std::string &name) : name_(name)
 {
-    MEDIA_LOG_D("enter ctor, 0x%{public}06" PRIXPTR ", name: %{public}s", FAKE_POINTER(this), name_.c_str());
+    MEDIA_LOG_D("enter ctor, %{public}" PRIu64 ", name: %{public}s", uniqueId_, name_.c_str());
 }
 
 AVSharedMemoryPool::~AVSharedMemoryPool()
 {
-    MEDIA_LOG_D("enter dtor, 0x%{public}06" PRIXPTR ", name: %{public}s", FAKE_POINTER(this), name_.c_str());
+    MEDIA_LOG_D("enter dtor, %{public}" PRIu64 ", name: %{public}s", uniqueId_, name_.c_str());
     Reset();
 }
 
@@ -91,8 +91,8 @@ void AVSharedMemoryPool::ReleaseMemory(AVSharedMemory *memory)
         busyList_.erase(iter);
         idleList_.push_back(memory);
         cond_.notify_all();
-        MEDIA_LOG_D("0x%{public}06" PRIXPTR " released back to pool %{public}s",
-                    FAKE_POINTER(memory), name_.c_str());
+        MEDIA_LOG_D("%{public}" PRIu64 " released back to pool %{public}s",
+                    memory->uniqueId_, name_.c_str());
 
         lock.unlock();
         if (notifier_ != nullptr) {
@@ -101,7 +101,7 @@ void AVSharedMemoryPool::ReleaseMemory(AVSharedMemory *memory)
         return;
     }
 
-    MEDIA_LOG_E("0x%{public}06" PRIXPTR " is no longer managed by this pool", FAKE_POINTER(memory));
+    MEDIA_LOG_E("%{public}" PRIu64 " is no longer managed by this pool", memory->uniqueId_);
     delete memory;
 }
 
@@ -202,12 +202,12 @@ std::shared_ptr<AVSharedMemory> AVSharedMemoryPool::AcquireMemory(int32_t size, 
         if (pool != nullptr) {
             pool->ReleaseMemory(memory);
         } else {
-            MEDIA_LOG_I("release memory 0x%{public}06" PRIXPTR ", but the pool is destroyed", FAKE_POINTER(memory));
+            MEDIA_LOG_I("release memory %{public}" PRIu64 ", but the pool is destroyed", memory->uniqueId_);
             delete memory;
         }
     });
 
-    MEDIA_LOG_D("0x%{public}06" PRIXPTR " acquired from pool", FAKE_POINTER(memory));
+    MEDIA_LOG_D("%{public}" PRIu64 " acquired from pool", memory->uniqueId_);
     return result;
 }
 

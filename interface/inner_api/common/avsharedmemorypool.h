@@ -22,6 +22,7 @@
 #include <memory>
 #include <mutex>
 #include "nocopyable.h"
+#include "common/log.h"
 #include "buffer/avsharedmemorybase.h"
 
 namespace OHOS {
@@ -103,6 +104,7 @@ private:
     std::string name_;
     MemoryAvailableNotifier notifier_;
     bool forceNonBlocking_ = false;
+    uint64_t uniqueId_ = AllocateUniqueId();
 };
 } // namespace Media
 } // namespace OHOS

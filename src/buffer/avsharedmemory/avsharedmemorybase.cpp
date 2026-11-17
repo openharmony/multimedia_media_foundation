@@ -64,23 +64,23 @@ std::shared_ptr<AVSharedMemory> AVSharedMemoryBase::CreateFromRemote(
 AVSharedMemoryBase::AVSharedMemoryBase(int32_t size, uint32_t flags, const std::string &name)
     : base_(nullptr), capacity_(size), flags_(flags), name_(name), fd_(-1), size_(0)
 {
-    MEDIA_LOG_DD(LOGD_FREQUENCY, "enter ctor, instance: 0x%{public}06" PRIXPTR ", name = %{public}s",
-               FAKE_POINTER(this), name_.c_str());
+    MEDIA_LOG_DD(LOGD_FREQUENCY, "enter ctor, instance: %{public}" PRIu64 ", name = %{public}s",
+               uniqueId_, name_.c_str());
     uniqueSharedMemoryID_ = g_uniqueSharedMemoryID++;
 }
 
 AVSharedMemoryBase::AVSharedMemoryBase(int32_t fd, int32_t size, uint32_t flags, const std::string &name)
     : base_(nullptr), capacity_(size), flags_(flags), name_(name), fd_(dup(fd)), size_(0)
 {
-    MEDIA_LOG_DD(LOGD_FREQUENCY, "enter ctor, instance: 0x%{public}06" PRIXPTR ", name = %{public}s",
-               FAKE_POINTER(this), name_.c_str());
+    MEDIA_LOG_DD(LOGD_FREQUENCY, "enter ctor, instance: %{public}" PRIu64 ", name = %{public}s",
+               uniqueId_, name_.c_str());
     uniqueSharedMemoryID_ = g_uniqueSharedMemoryID++;
 }
 
 AVSharedMemoryBase::~AVSharedMemoryBase()
 {
-    MEDIA_LOG_DD(LOGD_FREQUENCY, "enter dtor, instance: 0x%{public}06" PRIXPTR ", name = %{public}s",
-               FAKE_POINTER(this), name_.c_str());
+    MEDIA_LOG_DD(LOGD_FREQUENCY, "enter dtor, instance: %{public}" PRIu64 ", name = %{public}s",
+               uniqueId_, name_.c_str());
     Close();
 }
 

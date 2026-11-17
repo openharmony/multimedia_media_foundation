@@ -47,7 +47,7 @@ void *AVVirtualAllocator::Alloc(int32_t capacity)
 bool AVVirtualAllocator::Free(void *ptr)
 {
     uint8_t *dataPtr = static_cast<uint8_t *>(ptr);
-    FALSE_RETURN_V_MSG_E(dataPtr != nullptr, false, "Invalid ptr, ptr = 0x%{public}06" PRIXPTR, FAKE_POINTER(dataPtr));
+    FALSE_RETURN_V_MSG_E(dataPtr != nullptr, false, "Invalid ptr");
     delete[] dataPtr;
     return true;
 }
@@ -65,7 +65,7 @@ AVVirtualMemory::~AVVirtualMemory()
         return;
     }
     bool ret = allocator_->Free(static_cast<void *>(base_));
-    FALSE_RETURN_MSG(ret, "Free memory failed, instance: 0x%{public}06" PRIXPTR, FAKE_POINTER(this));
+    FALSE_RETURN_MSG(ret, "Free memory failed, instance: %{public}" PRIu64, uniqueId_);
     base_ = nullptr;
 }
 

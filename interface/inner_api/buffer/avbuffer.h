@@ -19,6 +19,7 @@
 #include <memory>
 #include <string>
 #include "buffer/avallocator.h"
+#include "common/log.h"
 #include "common/status.h"
 
 namespace OHOS {
@@ -274,6 +275,7 @@ protected:
     int32_t size_;
     uint8_t *base_;
     std::shared_ptr<AVAllocator> allocator_;
+    uint64_t uniqueId_ = AllocateUniqueId();
 
 private:
     static std::shared_ptr<AVMemory> CreateAVMemory(std::shared_ptr<AVAllocator> allocator,
