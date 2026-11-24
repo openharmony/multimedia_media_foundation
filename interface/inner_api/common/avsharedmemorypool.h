@@ -104,7 +104,7 @@ private:
     std::string name_;
     MemoryAvailableNotifier notifier_;
     bool forceNonBlocking_ = false;
-    uint64_t uniqueId_ = AllocateUniqueId();
+    uint64_t uniqueId_ = OSAL::AllocateUniqueId();
 };
 } // namespace Media
 } // namespace OHOS

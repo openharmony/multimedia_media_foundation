@@ -275,7 +275,7 @@ protected:
     int32_t size_;
     uint8_t *base_;
     std::shared_ptr<AVAllocator> allocator_;
-    uint64_t uniqueId_ = AllocateUniqueId();
+    uint64_t uniqueId_ = OSAL::AllocateUniqueId();
 
 private:
     static std::shared_ptr<AVMemory> CreateAVMemory(std::shared_ptr<AVAllocator> allocator,
