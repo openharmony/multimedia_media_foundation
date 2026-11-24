@@ -19,7 +19,6 @@
 #include "buffer/avallocator.h"
 #include "buffer/avbuffer.h"
 #include "common/status.h"
-#include "log.h"
 
 namespace OHOS {
 namespace Media {
@@ -33,7 +32,6 @@ public:
     MemoryFlag GetMemoryFlag() override;
 
 private:
-    uint64_t uniqueId_ = AllocateUniqueId();
     Status Init() override;
     Status Init(MessageParcel &parcel) override;
     bool WriteToMessageParcel(MessageParcel &parcel, bool updateAVMemory = true) override;

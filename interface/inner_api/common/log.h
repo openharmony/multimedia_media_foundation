@@ -530,4 +530,5 @@
 #endif
 
 #define POINTER_MASK 0x00FFFFFF
+#define FAKE_POINTER(addr) (POINTER_MASK & reinterpret_cast<uintptr_t>(addr))
 #endif  // HISTREAMER_FOUNDATION_LOG_H
