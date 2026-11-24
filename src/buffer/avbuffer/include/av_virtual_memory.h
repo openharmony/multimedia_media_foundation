@@ -18,7 +18,6 @@
 
 #include "buffer/avallocator.h"
 #include "buffer/avbuffer.h"
-#include "log.h"
 
 namespace OHOS {
 namespace Media {
@@ -29,7 +28,6 @@ public:
     MemoryType GetMemoryType() override;
 
 private:
-    uint64_t uniqueId_ = AllocateUniqueId();
     Status Init() override;
 };
 } // namespace Media

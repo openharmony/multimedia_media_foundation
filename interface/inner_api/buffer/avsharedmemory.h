@@ -28,7 +28,7 @@
 
 #include <memory>
 #include <string>
-#include "common/log.h"
+#include "osal/utils/util.h"
 
 namespace OHOS {
 namespace Media {

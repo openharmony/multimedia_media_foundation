@@ -16,9 +16,7 @@
 #ifndef HISTREAMER_FOUNDATION_LOG_H
 #define HISTREAMER_FOUNDATION_LOG_H
 
-#include <atomic>
 #include <cinttypes>
-#include <cstdint>
 #include <string>
 
 #ifdef MEDIA_OHOS
@@ -532,10 +530,4 @@
 #endif
 
 #define POINTER_MASK 0x00FFFFFF
-
-inline uint64_t AllocateUniqueId()
-{
-    static std::atomic<uint64_t> counter{0};
-    return counter.fetch_add(1, std::memory_order_relaxed);
-}
 #endif  // HISTREAMER_FOUNDATION_LOG_H

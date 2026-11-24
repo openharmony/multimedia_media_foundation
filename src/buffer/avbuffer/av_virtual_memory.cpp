@@ -65,7 +65,7 @@ AVVirtualMemory::~AVVirtualMemory()
         return;
     }
     bool ret = allocator_->Free(static_cast<void *>(base_));
-    FALSE_RETURN_MSG(ret, "Free memory failed, instance: %{public}" PRIu64, uniqueId_);
+    FALSE_RETURN_MSG(ret, "Free memory failed, instance:" PUBLIC_LOG_U64, uniqueId_);
     base_ = nullptr;
 }
 

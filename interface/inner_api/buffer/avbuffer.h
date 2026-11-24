@@ -19,8 +19,8 @@
 #include <memory>
 #include <string>
 #include "buffer/avallocator.h"
-#include "common/log.h"
 #include "common/status.h"
+#include "osal/utils/util.h"
 
 namespace OHOS {
 namespace Media {
