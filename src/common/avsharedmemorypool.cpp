@@ -91,8 +91,7 @@ void AVSharedMemoryPool::ReleaseMemory(AVSharedMemory *memory)
         busyList_.erase(iter);
         idleList_.push_back(memory);
         cond_.notify_all();
-        MEDIA_LOG_D("release memory " PUBLIC_LOG_U64 " released back to pool %{public}s",
-            memory->uniqueId_, name_.c_str());
+        MEDIA_LOG_D("release memory released back to pool %{public}s", name_.c_str());
 
         lock.unlock();
         if (notifier_ != nullptr) {
@@ -101,7 +100,7 @@ void AVSharedMemoryPool::ReleaseMemory(AVSharedMemory *memory)
         return;
     }
 
-    MEDIA_LOG_E("release memory " PUBLIC_LOG_U64 " is no longer managed by this pool", memory->uniqueId_);
+    MEDIA_LOG_E("release memory is no longer managed by this pool");
     delete memory;
 }
 
