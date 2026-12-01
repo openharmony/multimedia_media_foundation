@@ -197,6 +197,7 @@ if (hst_is_lite_sys) {
       "common/src/dump_buffer_wrap.cpp",
       "common/src/event_bean.cpp",
       "common/src/monitor_utils.cpp",
+      "common/src/process_kill_state_notifier.cpp",
       "common/src/string_converter.cpp",
     ]
 
@@ -311,6 +312,10 @@ if (hst_is_lite_sys) {
     if (has_hisysevent_part) {
       defines += [ "MONITOR_ENABLE_HISYSEVENT" ]
       external_deps += [ "hisysevent:libhisysevent" ]
+    }
+
+    if (defined(config_platform_type) && config_platform_type == "phone_standard_lite") {
+      defines += [ "PHONE_STANDARD_LITE" ]
     }
 
     subsystem_name = "multimedia"
