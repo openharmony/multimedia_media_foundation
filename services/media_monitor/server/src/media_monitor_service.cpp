@@ -24,6 +24,7 @@
 #include "media_monitor_death_recipient.h"
 #include "media_monitor_policy.h"
 #include "iservice_registry.h"
+#include "process_kill_state_notifier.h"
 #include "tokenid_kit.h"
 #include "accesstoken_kit.h"
 
@@ -87,6 +88,11 @@ void MediaMonitorService::OnStart()
     pthread_setname_np(messageLoopThread_->native_handle(), "MMLoopThread");
     versionType_ = OHOS::system::GetParameter("const.logsystem.versiontype", COMMERCIAL_VERSION);
     MEDIA_LOG_I("MediaMonitorService get version type %{public}s", versionType_.c_str());
+#ifdef PHONE_STANDARD_LITE
+    // media_monitor is only used by audio_server, so its killable state follows audio_server's state.
+    AddSystemAbilityListener(AUDIO_DISTRIBUTED_SERVICE_ID);
+    UpdateProcessKillState(IsAudioServerRunning());
+#endif
 }
 
 void MediaMonitorService::OnStop()
@@ -100,11 +106,59 @@ void MediaMonitorService::OnStop()
 void MediaMonitorService::OnAddSystemAbility(int32_t systemAbilityId, const std::string &deviceId)
 {
     MEDIA_LOG_I("systemAbilityId:%{public}d", systemAbilityId);
+#ifdef PHONE_STANDARD_LITE
+    if (systemAbilityId == AUDIO_DISTRIBUTED_SERVICE_ID) {
+        MEDIA_LOG_I("audio_server is running, set media_monitor not killable");
+        UpdateProcessKillState(true);
+    }
+#endif
 }
 
 void MediaMonitorService::OnRemoveSystemAbility(int32_t systemAbilityId, const std::string &deviceId)
 {
     MEDIA_LOG_I("OnRemoveSystemAbility systemAbilityId:%{public}d removed", systemAbilityId);
+#ifdef PHONE_STANDARD_LITE
+    if (systemAbilityId == AUDIO_DISTRIBUTED_SERVICE_ID) {
+        MEDIA_LOG_I("audio_server is killed, set media_monitor killable");
+        UpdateProcessKillState(false);
+    }
+#endif
+}
+
+bool MediaMonitorService::IsAudioServerRunning()
+{
+    auto samgr = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
+    FALSE_RETURN_V_MSG_E(samgr != nullptr, false, "get samgr failed");
+    return samgr->CheckSystemAbility(AUDIO_DISTRIBUTED_SERVICE_ID) != nullptr;
+}
+ 
+void MediaMonitorService::UpdateProcessKillState(bool critical)
+{
+#ifdef PHONE_STANDARD_LITE
+    int32_t killState = critical ? 1 : 0;
+    // Atomic check-then-set: only the thread that flips the state notifies memmgr, so
+    // concurrent OnStart / OnAddSystemAbility / OnRemoveSystemAbility cannot double-notify.
+    int32_t expected = processKillState_.load();
+    do {
+        if (expected == killState) {
+            return;
+        }
+    } while (!processKillState_.compare_exchange_weak(expected, killState));
+    NotifyProcessKillState(critical);
+#endif
+}
+ 
+bool MediaMonitorService::NotifyProcessKillState(bool critical)
+{
+#ifdef PHONE_STANDARD_LITE
+    bool ret = ProcessKillStateNotifier::NotifyProcessKillState(critical, MEDIA_MONITOR_SERVICE_ID);
+    if (!ret) {
+        // Reset so that the state can be notified again once the memmgr service is ready.
+        processKillState_.store(-1);
+    }
+    return ret;
+#endif
+    return false;
 }
 
 ErrCode MediaMonitorService::WriteLogMsg(const EventBean &bean)

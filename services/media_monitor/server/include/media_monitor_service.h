@@ -16,6 +16,7 @@
 #ifndef MEDIA_MONITOR_H
 #define MEDIA_MONITOR_H
 
+#include <atomic>
 #include <thread>
 #include <mutex>
 #include <queue>
@@ -120,6 +121,9 @@ private:
 
     bool VerifyIsAudio();
     bool VerifySystemPermission();
+    bool IsAudioServerRunning();
+    void UpdateProcessKillState(bool critical);
+    bool NotifyProcessKillState(bool critical);
     bool IsNeedDump();
     int32_t DumpThreadProcess();
     void DumpThreadStart();
@@ -143,6 +147,8 @@ private:
     std::unique_ptr<std::thread> dumpLoopThread_ = nullptr;
     std::shared_ptr<DumpSignal> dumpSignal_ = nullptr;
     std::time_t dumpThreadTime_ = 0;
+    // -1: not notified, 0: killable, 1: not killable
+    std::atomic<int32_t> processKillState_ = -1;
 };
 
 } // namespace MediaMonitor
