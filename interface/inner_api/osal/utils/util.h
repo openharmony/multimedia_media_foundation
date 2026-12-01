@@ -27,6 +27,8 @@
 #endif
 
 #include <string>
+#include <atomic>
+#include <cstdint>
 
 namespace OHOS {
 namespace Media {
@@ -46,6 +48,12 @@ inline bool IsFloatEqualZero(float value)
 inline bool IsFloatEqual(float p1, float p2)
 {
     return fabs(p1 - p2) <= MEDIA_FOUNDATION_FLOAT_EPSILON;
+}
+
+inline uint64_t AllocateUniqueId()
+{
+    static std::atomic<uint64_t> counter{0};
+    return counter.fetch_add(1, std::memory_order_relaxed);
 }
 } // namespace OSAL
 } // namespace Media

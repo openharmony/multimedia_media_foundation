@@ -130,12 +130,12 @@ std::shared_ptr<AVMemory> AVMemory::CreateAVMemory(sptr<SurfaceBuffer> surfaceBu
 
 AVMemory::AVMemory() : align_(0), offset_(0), size_(0), base_(nullptr), allocator_(nullptr)
 {
-    MEDIA_LOG_DD("enter ctor, instance:0x%{public}06" PRIXPTR, FAKE_POINTER(this));
+    MEDIA_LOG_DD("enter ctor, instance:" PUBLIC_LOG_U64, uniqueId_);
 }
 
 AVMemory::~AVMemory()
 {
-    MEDIA_LOG_DD("enter dtor, instance:0x%{public}06" PRIXPTR, FAKE_POINTER(this));
+    MEDIA_LOG_DD("enter dtor, instance:" PUBLIC_LOG_U64, uniqueId_);
 }
 
 Status AVMemory::Init()

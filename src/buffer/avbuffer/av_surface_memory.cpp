@@ -87,7 +87,7 @@ AVSurfaceMemory::~AVSurfaceMemory()
     }
     if (allocator_ != nullptr) {
         bool ret = allocator_->Free(surfaceBuffer_.GetRefPtr());
-        FALSE_RETURN_MSG(ret, "Free memory failed, instance: 0x%{public}06" PRIXPTR, FAKE_POINTER(this));
+        FALSE_RETURN_MSG(ret, "Free memory failed, instance:" PUBLIC_LOG_U64, uniqueId_);
     }
     surfaceBuffer_ = nullptr;
 }

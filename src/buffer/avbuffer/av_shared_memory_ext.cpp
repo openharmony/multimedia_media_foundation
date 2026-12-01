@@ -85,7 +85,7 @@ AVSharedMemoryExt::~AVSharedMemoryExt()
         return;
     }
     bool ret = allocator_->Free(reinterpret_cast<void *>(fd_));
-    FALSE_RETURN_MSG(ret, "Free memory failed, instance: 0x%{public}06" PRIXPTR, FAKE_POINTER(this));
+    FALSE_RETURN_MSG(ret, "Free memory failed, instance: %{public}" PRIu64, uniqueId_);
 }
 
 Status AVSharedMemoryExt::Init()
