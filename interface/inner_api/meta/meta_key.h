@@ -553,6 +553,7 @@ public:
     static constexpr const char SCREEN_CAPTURE_VIDEO_RESOLUTION[] = "videoResolution";
     static constexpr const char SCREEN_CAPTURE_STOP_REASON[] = "stopReason";
     static constexpr const char SCREEN_CAPTURE_START_LATENCY[] = "startLatency";
+    static constexpr const char SCREEN_CAPTURE_PRIVACY_PROTECTION[] = "privacyProtection";
 
 /* -------------------- recorder tag -------------------- */
     static constexpr const char RECORDER_ERR_CODE[] = "errCode";
